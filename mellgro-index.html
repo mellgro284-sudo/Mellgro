@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mellgro | Everyday Finds</title>
+<meta name="description" content="Discover everyday finds at Mellgro.">
+<style>
+:root{--ink:#171717;--muted:#777;--paper:#f7f6f2;--line:#e7e4dd;--accent:#c8f169}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:17px 5%;z-index:5}
+.logo{font-size:27px;letter-spacing:4px;font-weight:900;text-decoration:none;color:var(--ink)}
+.cart{border:0;background:var(--ink);color:white;padding:13px 18px;font-size:12px;letter-spacing:1px;cursor:pointer}
+.hero{padding:52px 5% 42px;background:var(--accent);display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center}
+.kicker{font-size:11px;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(38px,7vw,76px);line-height:.96;margin:16px 0;letter-spacing:-3px}.hero p{max-width:390px;line-height:1.6;color:#3d4728}.hero-art{font-size:clamp(90px,17vw,180px);text-align:center;filter:drop-shadow(0 15px 8px #0001)}
+main{padding:34px 5%}.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:25px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{padding:11px 16px;border:1px solid var(--line);background:white;cursor:pointer}.filter.active{background:var(--ink);color:white;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product{background:white;padding:12px;border:1px solid #eee}.pic{height:190px;background:#f0efeb;display:grid;place-items:center;font-size:75px;position:relative}.tag{position:absolute;top:10px;left:10px;background:white;padding:6px 8px;font-size:9px;letter-spacing:1px}.category{font-size:10px;color:var(--muted);letter-spacing:1.5px;margin:15px 0 8px}.product h3{font-size:16px;margin:0 0 10px}.price{font-weight:bold;margin-bottom:13px}.add{width:100%;padding:12px;border:1px solid var(--ink);background:white;cursor:pointer;letter-spacing:1px;font-size:11px}.add:hover{background:var(--ink);color:white}
+footer{padding:28px 5%;background:var(--ink);color:white;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px}
+.drawer{display:none;position:fixed;inset:0;background:#0007;z-index:10;justify-content:flex-end}.drawer.open{display:flex}.panel{background:white;width:min(420px,100%);height:100%;padding:24px;overflow:auto}.panel-head{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:none;font-size:25px;cursor:pointer}.cartline{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);gap:10px}.checkout{display:block;text-align:center;background:var(--ink);color:white;padding:15px;text-decoration:none;margin-top:20px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-art{display:none}.pic{height:160px}}
+@media(max-width:420px){.grid{gap:10px}.product{padding:8px}.pic{height:135px;font-size:55px}.product h3{font-size:14px}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#">MELLGRO</a><button class="cart" onclick="openCart()">BAG (<span id="count">0</span>)</button></header>
+<section class="hero"><div><div class="kicker">A little something for everyday</div><h1>Find your<br>everyday.</h1><p>Thoughtful finds, easy shopping. Welcome to Mellgro.</p><button class="cart" onclick="document.querySelector('#shop').scrollIntoView({behavior:'smooth'})">SHOP THE COLLECTION</button></div><div class="hero-art">✦</div></section>
+<main id="shop"><div class="toolbar"><div><div class="kicker">The collection</div><h2 style="margin:8px 0">Shop our picks</h2></div><div class="filters"><button class="filter active" onclick="filter('All',this)">All products</button><button class="filter" onclick="filter('Accessories',this)">Accessories</button><button class="filter" onclick="filter('Gadgets',this)">Gadgets</button><button class="filter" onclick="filter('Lifestyle',this)">Lifestyle</button><button class="filter" onclick="filter('Gifts',this)">Gifts</button></div></div><div class="grid" id="products"></div></main>
+<footer><strong class="logo" style="color:white">MELLGRO</strong><span>Everyday finds, made simple.</span><span>© <span id="year"></span> Mellgro</span></footer>
+<div class="drawer" id="drawer" onclick="if(event.target===this)closeCart()"><div class="panel"><div class="panel-head"><h2>Your bag</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartitems"></div><h3 id="total">Total: ₹0</h3><a class="checkout" id="checkout" href="#" onclick="return checkout()">ORDER ON WHATSAPP</a><p style="font-size:12px;color:#777">Demo products and prices—edit them before sharing your store.</p></div></div>
+<script>
+const products=[
+{id:1,name:"Classic Everyday Watch",category:"Accessories",price:499,emoji:"⌚",tag:"POPULAR"},
+{id:2,name:"Minimal Wallet",category:"Accessories",price:249,emoji:"👛",tag:"EVERYDAY"},
+{id:3,name:"Foldable Phone Stand",category:"Gadgets",price:179,emoji:"📱",tag:"USEFUL FIND"},
+{id:4,name:"Desk Organiser",category:"Lifestyle",price:299,emoji:"🗂️",tag:"NEW"},
+{id:5,name:"Everyday Tote",category:"Lifestyle",price:349,emoji:"👜",tag:"FAVOURITE"},
+{id:6,name:"Gift Set",category:"Gifts",price:399,emoji:"🎁",tag:"GIFT IDEA"},
+{id:7,name:"Travel Bottle",category:"Gadgets",price:229,emoji:"🧴",tag:"ON THE GO"},
+{id:8,name:"Cozy Keychain",category:"Accessories",price:99,emoji:"🔑",tag:"SMALL JOY"}
+];
+let bag=[];
+function render(list=products){document.getElementById('products').innerHTML=list.map(p=>`<article class="product"><div class="pic"><span class="tag">${p.tag}</span>${p.emoji}</div><div class="category">${p.category.toUpperCase()}</div><h3>${p.name}</h3><div class="price">₹${p.price}</div><button class="add" onclick="add(${p.id})">ADD TO BAG</button></article>`).join('')}
+function filter(cat,btn){document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render(cat==='All'?products:products.filter(p=>p.category===cat))}
+function add(id){bag.push(products.find(p=>p.id===id));document.getElementById('count').textContent=bag.length}
+function openCart(){document.getElementById('drawer').classList.add('open');renderCart()}
+function closeCart(){document.getElementById('drawer').classList.remove('open')}
+function renderCart(){let grouped={};bag.forEach(p=>grouped[p.id]=(grouped[p.id]||0)+1);document.getElementById('cartitems').innerHTML=bag.length?Object.values(grouped).map(p=>`<div class="cartline"><span>${p.name}</span><span>₹${p.price} × ${bag.filter(x=>x.id===p.id).length}</span></div>`).join(''):'<p>Your bag is empty.</p>';document.getElementById('total').textContent='Total: ₹'+bag.reduce((s,p)=>s+p.price,0)}
+function checkout(){if(!bag.length){alert('Your bag is empty');return false}let summary=bag.map(p=>p.name+' - ₹'+p.price).join('%0A');let msg='Hi Mellgro! I want to order:%0A'+summary+'%0ATotal: ₹'+bag.reduce((s,p)=>s+p.price,0);alert('Before publishing, replace the WhatsApp number in this file with your store number.');return false}
+document.getElementById('year').textContent=new Date().getFullYear();render();
+</script>
+</body></html>
