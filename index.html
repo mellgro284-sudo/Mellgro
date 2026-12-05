@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MELLGRO — Elevate Your Style</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="intro" id="intro" aria-label="MELLGRO intro">
+    <div class="intro-brand">MELLGRO</div>
+    <div class="intro-caption">ELEVATE YOUR STYLE</div>
+  </div>
+
+  <header class="site-header">
+    <div class="announcement">✦ Free delivery on orders above ₹999 <span>Track Order&nbsp;&nbsp; | &nbsp;&nbsp;Help</span></div>
+    <nav class="nav">
+      <div class="nav-left"><a href="#shop">Shop</a><a href="#discover">Discover</a><a href="#new">New Arrivals</a></div>
+      <a class="wordmark" href="#">MELLGRO</a>
+      <div class="nav-right"><button aria-label="Search">⌕</button><button aria-label="Account" id="open-account">♙</button><button aria-label="Wishlist" id="open-wishlist">♡</button><button aria-label="Cart" id="open-cart">♧ <small id="cart-count">0</small></button></div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero reveal">
+      <div class="hero-image" role="img" aria-label="Fashion campaign image placeholder"></div>
+      <div class="hero-title">MELLGRO</div>
+      <p class="hero-tagline">Style speaks louder.</p>
+      <div class="benefits">
+        <div>♧ <strong>Free Shipping</strong><small>On orders above ₹999</small></div>
+        <div>◇ <strong>Secure Payment</strong><small>Safe checkout</small></div>
+        <div>✧ <strong>Curated Collections</strong><small>Selected for you</small></div>
+        <div>♧ <strong>Customer Support</strong><small>We're here to help</small></div>
+      </div>
+    </section>
+
+    <section class="section categories reveal" id="shop">
+      <div class="eyebrow">SHOP BY CATEGORY</div>
+      <h1>Find Your Perfect Style</h1>
+      <p>Curated collections for every mood, moment and occasion.</p>
+      <div class="category-grid">
+        <a class="category-card" href="#"><div class="category-image women"></div><span>Women <b>→</b></span></a>
+        <a class="category-card" href="#"><div class="category-image men"></div><span>Men <b>→</b></span></a>
+        <a class="category-card" href="#"><div class="category-image accessories"></div><span>Accessories <b>→</b></span></a>
+        <a class="category-card" href="#"><div class="category-image footwear"></div><span>Footwear <b>→</b></span></a>
+      </div>
+    </section>
+
+    <section class="campaign reveal" id="discover">
+      <div><small>NEW SEASON</small><h2>Timeless<br>Elegance.</h2><a href="#shop">Explore Collection →</a></div>
+    </section>
+
+    <section class="section products reveal" id="new">
+      <div class="section-heading"><h2>BEST OF MELLGRO</h2><a href="#shop">VIEW ALL →</a></div>
+      <div class="product-grid">
+        <button class="product-card" data-product="linen-trousers"><div class="product-placeholder">Product image</div><p>Relaxed Linen Trousers</p><small>₹1,299</small></button>
+        <button class="product-card" data-product="cotton-shirt"><div class="product-placeholder">Product image</div><p>Classic Cotton Shirt</p><small>₹1,099</small></button>
+        <button class="product-card" data-product="everyday-tote"><div class="product-placeholder">Product image</div><p>Everyday Tote</p><small>₹799</small></button>
+        <button class="product-card" data-product="minimal-sneakers"><div class="product-placeholder">Product image</div><p>Minimal Sneakers</p><small>₹1,499</small></button>
+      </div>
+    </section>
+  
+  <section class="product-detail-view" id="product-detail" aria-live="polite" hidden>
+    <button class="back-shop" id="back-shop">← BACK TO SHOP</button>
+    <div class="detail-layout">
+      <div class="detail-gallery">
+        <div class="detail-thumbs"><button class="thumb active" data-look="1" aria-label="View image 1"></button><button class="thumb" data-look="2" aria-label="View image 2"></button><button class="thumb" data-look="3" aria-label="View image 3"></button><button class="thumb" data-look="4" aria-label="View image 4"></button></div>
+        <div class="detail-main-image" id="detail-image"><span class="image-label">MELLGRO</span></div>
+      </div>
+      <aside class="detail-info">
+        <div class="detail-breadcrumb">Home / Shop / <span id="detail-name-short">Product</span></div>
+        <h1 id="detail-name">Product name</h1>
+        <div class="detail-price"><span id="detail-price">₹1,299</span><del id="detail-old-price">₹1,599</del><span class="discount">20% OFF</span></div>
+        <div class="detail-label">COLOUR <span id="colour-name">Beige</span></div>
+        <div class="colour-swatches"><button class="swatch beige selected" aria-label="Beige"></button><button class="swatch black" aria-label="Black"></button><button class="swatch olive" aria-label="Olive"></button></div>
+        <div class="size-heading"><span>SIZE</span><button id="size-guide">SIZE GUIDE</button></div>
+        <div class="sizes"><button>S</button><button>M</button><button>L</button><button>XL</button></div>
+        <p class="size-error" id="size-error">Please select a size.</p>
+        <div class="quantity-row"><span>QUANTITY</span><div class="quantity"><button id="qty-minus">−</button><span id="qty">1</span><button id="qty-plus">+</button></div></div>
+        <button class="add-bag" id="add-bag">ORDER FROM WHATSAPP</button>
+        <button class="wishlist-detail" id="wishlist-detail">♡ &nbsp; ADD TO WISHLIST</button>
+        <div class="delivery-note"><span>✦</span><strong>Free delivery on orders above ₹999</strong><small>Delivery charge applies below ₹999.</small></div>
+        <div class="delivery-note"><span>⌖</span><strong>Estimated delivery</strong><small>Enter PIN code at checkout to check availability.</small></div>
+        <div class="detail-accordion"><details open><summary>PRODUCT DESCRIPTION</summary><p>Designed for everyday comfort with a timeless silhouette and carefully selected materials. A versatile piece made to complement your wardrobe.</p></details><details><summary>PRODUCT DETAILS</summary><p>Comfort fit · Easy-care fabric · Made for everyday styling.</p></details></div>
+      </aside>
+    </div>
+    <div class="bag-toast" id="bag-toast">Added to bag ✓</div>
+  </section>
+
+  <section class="cart-page" id="cart-page" hidden>
+    <div class="cart-title-row"><h1>CART</h1><span id="cart-items-label">0 ITEMS</span></div>
+    <div class="cart-layout">
+      <div class="cart-items" id="cart-items"></div>
+      <aside class="cart-summary">
+        <h2>SUMMARY</h2>
+        <div class="summary-line"><span>Subtotal</span><span id="cart-subtotal">₹0</span></div>
+        <div class="summary-line"><span>Delivery</span><span id="cart-delivery">₹0</span></div>
+        <div class="promo-row"><input id="promo-code" placeholder="Promo code" aria-label="Promo code"><button id="apply-promo">APPLY</button></div>
+        <p class="promo-message" id="promo-message"></p>
+        <div class="summary-line discount-line" id="discount-row" hidden><span>Discount</span><span id="cart-discount">−₹0</span></div>
+        <div class="summary-total"><span>Total</span><span id="cart-total">₹0</span></div>
+        <button class="checkout-button" id="checkout-button">ORDER FROM WHATSAPP</button>
+        <p class="delivery-hint" id="delivery-hint">Free delivery on orders above ₹999.</p>
+      </aside>
+    </div>
+    <button class="cart-back" id="cart-back">← GO BACK</button>
+    <div class="empty-cart" id="empty-cart" hidden><p>Your bag is empty.</p><button id="shop-now">SHOP NOW</button></div>
+  </section>
+
+
+  <section class="wishlist-page" id="wishlist-page" hidden>
+    <div class="wishlist-title-row"><div><h1>MY WISHLIST</h1><p id="wishlist-count">0 ITEMS SAVED</p></div><button id="wishlist-add-all" class="wishlist-add-all">ADD ALL TO BAG</button></div>
+    <div class="wishlist-grid" id="wishlist-grid"></div>
+    <div class="wishlist-empty" id="wishlist-empty" hidden><p>Your wishlist is empty.</p><button id="wishlist-shop">DISCOVER PRODUCTS</button></div>
+    <button class="wishlist-back" id="wishlist-back">← CONTINUE SHOPPING</button>
+  </section>
+
+  <section class="account-page" id="account-page" hidden>
+    <div class="account-heading"><p class="eyebrow">MELLGRO / ACCOUNT</p><h1>MY ACCOUNT</h1><p>Manage your orders and account details.</p></div>
+    <div class="account-layout"><aside class="account-sidebar">
+      <button class="account-tab active" data-account-tab="orders">PURCHASE HISTORY</button><button class="account-tab" data-account-tab="wishlist">WISHLIST</button><button class="account-tab" data-account-tab="addresses">SAVED ADDRESSES</button><button class="account-tab" data-account-tab="profile">PROFILE SETTINGS</button><button class="account-tab" data-account-tab="password">CHANGE PASSWORD</button><button class="account-tab" data-account-tab="logout">LOG OUT</button>
+    </aside><div class="account-content">
+      <section class="account-panel" id="account-orders"><h2>Purchase History</h2><p class="account-muted">Orders created in this browser demo will appear here.</p><div id="account-order-list"></div><div class="account-empty" id="account-orders-empty" hidden>No orders yet. Explore the collection to get started.</div></section>
+      <section class="account-panel" id="account-addresses" hidden><h2>Saved Addresses</h2><p class="account-muted">Delivery addresses from demo orders are listed below.</p><div id="account-address-list"></div></section>
+      <section class="account-panel" id="account-profile" hidden><h2>Profile Settings</h2><form class="account-form" id="account-profile-form"><label>Full name<input name="name" placeholder="Full name"></label><label>Email address<input name="email" type="email" placeholder="Email address"></label><label>Phone number<input name="phone" type="tel" placeholder="Phone number"></label><button type="submit">SAVE PROFILE</button></form><p class="account-muted" id="profile-demo-msg">Demo only — profile is saved in this browser.</p></section>
+      <section class="account-panel" id="account-password" hidden><h2>Change Password</h2><p class="account-muted">Password/login functionality is not connected in this demo.</p><form class="account-form" id="account-password-form"><label>Current password<input type="password" autocomplete="off"></label><label>New password<input type="password" autocomplete="off"></label><button type="submit">DEMO ONLY</button></form><p id="password-demo-msg" class="account-muted"></p></section>
+      <section class="account-panel" id="account-logout" hidden><h2>Log Out</h2><p class="account-muted">There is no login session in this storefront demo.</p><button class="account-primary" id="account-home">BACK TO SHOP</button></section>
+    </div></div><button class="account-back" id="account-back">← CONTINUE SHOPPING</button>
+  </section>
+  <section class="checkout-page" id="checkout-page" hidden>
+    <div class="checkout-heading"><button id="checkout-back">← BACK TO CART</button><h1>CHECKOUT</h1><p>Complete your details to continue.</p></div>
+    <div class="checkout-layout">
+      <form id="checkout-form" class="checkout-form">
+        <section><h2>CONTACT</h2><label>Full name<input name="fullName" required autocomplete="name" placeholder="Full name"></label><label>Mobile number<input name="phone" required inputmode="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number"></label><label>Email address<input name="email" required type="email" autocomplete="email" placeholder="Email address"></label></section>
+        <section><h2>DELIVERY ADDRESS</h2><label>House name / number<input name="house" required placeholder="House name / number"></label><label>Street / locality<input name="street" required placeholder="Street or locality"></label><label>Landmark (optional)<input name="landmark" placeholder="Nearby landmark"></label><label>PIN code<input name="pin" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit PIN code"></label><div class="checkout-two"><label>City<input name="city" required placeholder="City"></label><label>State<input name="state" required placeholder="State"></label></div></section>
+        <section><h2>ONLINE PAYMENT</h2><p class="payment-note">Online payment only. Payment gateway is not connected in this demo.</p><div class="payment-options"><label><input type="radio" name="payment" value="UPI" required> UPI</label><label><input type="radio" name="payment" value="Card"> Debit / Credit Card</label><label><input type="radio" name="payment" value="Net Banking"> Net Banking</label></div></section>
+        <button class="pay-place" type="submit">CONTINUE TO PAYMENT</button>
+      </form>
+      <aside class="checkout-summary"><h2>ORDER SUMMARY</h2><div id="checkout-summary-items"></div><div class="summary-line"><span>Subtotal</span><span id="checkout-subtotal"></span></div><div class="summary-line"><span>Delivery</span><span id="checkout-delivery"></span></div><div class="summary-line" id="checkout-discount-row" hidden><span>Discount</span><span id="checkout-discount"></span></div><div class="summary-total"><span>Total</span><span id="checkout-total"></span></div><p>Free delivery above ₹999.</p></aside>
+    </div>
+  </section>
+  <section class="order-confirmation" id="order-confirmation" hidden>
+    <div class="confirmation-mark">✓</div><p class="confirmation-eyebrow">MELLGRO ORDER</p><h1>Order Details Saved</h1><p class="confirmation-lead">Your order information has been saved in this demo.</p><div class="order-id-box"><small>DEMO ORDER ID</small><strong id="confirmation-order-id"></strong></div><div class="confirmation-grid"><div><h2>DELIVERY DETAILS</h2><p id="confirmation-customer"></p><p id="confirmation-address"></p></div><div><h2>ORDER SUMMARY</h2><div id="confirmation-items"></div><p class="confirmation-total" id="confirmation-total"></p></div></div><div class="payment-warning">Payment is not processed. Connect a real payment gateway before accepting live orders.</div><button id="confirmation-shop" class="confirmation-shop">CONTINUE SHOPPING</button>
+  </section>
+
+  </main>
+
+  <footer><div class="footer-brand">MELLGRO</div><p>Elevate your style.</p><div class="footer-links">Instagram&nbsp;&nbsp; · &nbsp;&nbsp;Contact&nbsp;&nbsp; · &nbsp;&nbsp;Help</div><small>© MELLGRO</small></footer>
+  <script src="script.js"></script>
+</body>
+</html>
